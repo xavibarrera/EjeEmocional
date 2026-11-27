@@ -29,7 +29,9 @@ export interface DailyEntry {
   updatedAt: string;
 }
 
-export type AppView = 'assessment' | 'evolution' | 'constructs' | 'history';
+export type AppView = 'assessment' | 'evolution' | 'constructs' | 'history' | 'settings';
+
+export type ThemePreference = 'light' | 'dark' | 'system';
 
 export type TimeRangeFilter = '7d' | '14d' | '30d' | 'all';
 

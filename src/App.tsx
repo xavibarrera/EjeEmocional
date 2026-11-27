@@ -5,8 +5,10 @@ import { EvolutionChartView } from './components/EvolutionChartView';
 import { Header } from './components/Header';
 import { HistoryView } from './components/HistoryView';
 import { PdfExportModal } from './components/PdfExportModal';
+import { SettingsView } from './components/SettingsView';
 import { getTodayIso } from './data/seedData';
 import { useConstructStore } from './hooks/useConstructStore';
+import { useTheme } from './hooks/useTheme';
 import { AppView } from './types/constructs';
 
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
     importJsonBackup,
   } = useConstructStore();
 
+  const { preference: themePreference, setPreference: setThemePreference } = useTheme();
+
   const [activeView, setActiveView] = useState<AppView>('assessment');
   const [historyDate, setHistoryDate] = useState<string>(() => getTodayIso());
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
@@ -38,12 +42,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-slate-900">
-      <Header
-        activeView={activeView}
-        onSelectView={setActiveView}
-        onOpenPdfModal={() => setIsPdfModalOpen(true)}
-      />
+    <div className="min-h-screen flex flex-col bg-[#F7F8FA] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <Header activeView={activeView} onSelectView={setActiveView} />
 
       <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 pt-5 pb-8 sm:py-8">
         {activeView === 'assessment' && (
@@ -62,6 +62,7 @@ export default function App() {
             entries={entries}
             onInspectInHistory={handleInspectInHistory}
             onNavigateView={setActiveView}
+            onOpenPdfModal={() => setIsPdfModalOpen(true)}
           />
         )}
 
@@ -74,9 +75,6 @@ export default function App() {
             onToggleArchive={toggleArchiveConstruct}
             onDeleteConstruct={deleteConstruct}
             onMoveConstruct={moveConstruct}
-            onExportJson={exportJsonBackup}
-            onImportJson={importJsonBackup}
-            onResetEmpty={resetEverythingEmpty}
           />
         )}
 
@@ -89,12 +87,23 @@ export default function App() {
             onSaveEntry={saveEntry}
             onDeleteEntry={deleteEntry}
             onNavigateView={setActiveView}
+            onOpenPdfModal={() => setIsPdfModalOpen(true)}
+          />
+        )}
+
+        {activeView === 'settings' && (
+          <SettingsView
+            themePreference={themePreference}
+            onChangeTheme={setThemePreference}
+            onExportJson={exportJsonBackup}
+            onImportJson={importJsonBackup}
+            onResetEmpty={resetEverythingEmpty}
           />
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white pb-20 md:pb-0">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pb-20 md:pb-0">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
           <span>
             Eje Personal · Seguimiento constructivista de uso personal y clínico
           </span>

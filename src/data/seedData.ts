@@ -77,10 +77,10 @@ export function ratingToPositivePercent(rating: number): number {
 }
 
 export function getScoreToneClass(rating: number): string {
-  if (rating <= 3) return 'text-teal-700';
-  if (rating <= 6) return 'text-slate-600';
-  if (rating <= 8) return 'text-amber-700';
-  return 'text-rose-700';
+  if (rating <= 3) return 'text-teal-700 dark:text-teal-400';
+  if (rating <= 6) return 'text-slate-600 dark:text-slate-300';
+  if (rating <= 8) return 'text-amber-700 dark:text-amber-400';
+  return 'text-rose-700 dark:text-rose-400';
 }
 
 export function calculateEntryAverage(
