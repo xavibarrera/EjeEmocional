@@ -32,13 +32,26 @@ export function Header({ activeView, onSelectView }: HeaderProps) {
     <>
       <header className="relative md:sticky md:top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-4 sm:gap-8">
-          {/* Zone 1: Single-element Brand Wordmark */}
+          {/* Zone 1: Brand Icon + Wordmark */}
           <button
             type="button"
             onClick={() => onSelectView('assessment')}
-            className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded px-1 cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded px-1 cursor-pointer"
           >
-            Eje Personal
+            <svg
+              viewBox="0 0 512 512"
+              aria-hidden="true"
+              className="w-6 h-6 sm:w-7 sm:h-7 shrink-0"
+            >
+              <rect width="512" height="512" rx="112" fill="#0F766E" />
+              <rect x="96" y="168" width="320" height="24" rx="12" fill="#99F6E4" fillOpacity="0.35" />
+              <circle cx="164" cy="180" r="34" fill="#FFFFFF" />
+              <rect x="96" y="256" width="320" height="24" rx="12" fill="#99F6E4" fillOpacity="0.35" />
+              <circle cx="292" cy="268" r="34" fill="#FFFFFF" />
+              <rect x="96" y="344" width="320" height="24" rx="12" fill="#99F6E4" fillOpacity="0.35" />
+              <circle cx="216" cy="356" r="34" fill="#FFFFFF" />
+            </svg>
+            <span>Eje Personal</span>
           </button>
 
           {/* Zone 2: Desktop single-line text navigation links */}

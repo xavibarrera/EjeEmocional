@@ -190,28 +190,25 @@ export function HistoryView({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Historial en Calendario
-          </h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
-            <span>Selecciona cualquier día para consultar o editar su registro.</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">
-              {entries.length} {entries.length === 1 ? 'día registrado' : 'días registrados'}
-            </span>
+      <div className="pb-5 border-b border-slate-200 dark:border-slate-800 space-y-4">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Historial
+        </h1>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onOpenPdfModal}
+            className="min-h-[42px] sm:min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-700"
+          >
+            <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Exportar PDF</span>
+          </button>
+
+          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 tabular-nums ml-auto">
+            {entries.length} {entries.length === 1 ? 'día registrado' : 'días registrados'}
           </div>
         </div>
-
-        <button
-          type="button"
-          onClick={onOpenPdfModal}
-          className="min-h-[42px] sm:min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer"
-        >
-          <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Exportar PDF</span>
-        </button>
       </div>
 
       {/* Main Calendar + Day Detail Split */}

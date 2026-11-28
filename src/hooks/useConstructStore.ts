@@ -104,10 +104,12 @@ export function useConstructStore() {
       negativeTrait: string;
       area: ConstructArea;
       description?: string;
+      color?: string;
     }) => {
       setState((prev) => {
         const maxOrder = prev.constructs.reduce((max, c) => Math.max(max, c.order), -1);
-        const color = CONSTRUCT_COLORS[prev.constructs.length % CONSTRUCT_COLORS.length];
+        const color =
+          payload.color || CONSTRUCT_COLORS[prev.constructs.length % CONSTRUCT_COLORS.length];
         const newConstruct: PersonalConstruct = {
           id: `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
           positiveTrait: payload.positiveTrait.trim(),
